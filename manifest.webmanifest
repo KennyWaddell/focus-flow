@@ -1,0 +1,18 @@
+{
+  "name": "Focus Flow",
+  "short_name": "Focus Flow",
+  "description": "Offline RSVP/ORP speed reader optimized for low-resource devices.",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#121417",
+  "theme_color": "#121417",
+  "icons": [
+    {
+      "src": "./icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}

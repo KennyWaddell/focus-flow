@@ -1,0 +1,211 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; worker-src 'self'; img-src 'self' data:; font-src 'self'; manifest-src 'self'; connect-src 'self' blob:; form-action 'self'; base-uri 'self'; object-src 'none';">
+  <meta name="theme-color" content="#121417">
+  <title>Focus Flow</title>
+  <link rel="manifest" href="./manifest.webmanifest">
+  <link rel="icon" type="image/svg+xml" href="./icon.svg">
+  <link rel="stylesheet" href="./styles.css">
+  <script type="module" src="./js/app.js"></script>
+</head>
+<body>
+  <div class="app-shell">
+    <header class="topbar">
+      <button type="button" id="btn-home" class="brand brand-btn" aria-label="Volver al inicio" data-i18n-aria-label="homeAria">
+        <img src="./icon.svg" class="brand-logo" width="32" height="32" alt="">
+        <span class="brand-name">Focus Flow</span>
+      </button>
+      <div class="topbar-actions">
+        <button type="button" id="btn-ambient" class="btn btn-ghost btn-icon" aria-pressed="false" aria-label="Activar audio ambiental" data-i18n-aria-label="ambientOffAria" data-i18n-title="ambientOffTitle" title="Audio ambiental (apagado)">🔇</button>
+        <button type="button" id="btn-toggle-tips" class="btn btn-ghost" aria-expanded="false" aria-controls="tips-panel" data-i18n="tips">Consejos</button>
+        <button type="button" id="btn-toggle-settings" class="btn btn-ghost" aria-expanded="false" aria-controls="settings-panel" data-i18n="settings">Ajustes</button>
+        <button type="button" id="btn-fullscreen" class="btn btn-ghost" data-i18n="fullscreen">Pantalla</button>
+      </div>
+    </header>
+
+    <section id="tips-panel" class="settings-panel tips-panel" hidden aria-label="Consejos de lectura">
+      <h2 class="tips-title" data-i18n="tipsTitle">Consejos para mejorar tu velocidad</h2>
+      <ul class="tips-list">
+        <li data-i18n="tip1">Evita subvocalizar (pronunciar mentalmente cada palabra); deja que el pivote rojo guíe la vista.</li>
+        <li data-i18n="tip2">Sube la velocidad poco a poco (+25 WPM) cuando sientas que comprendes sin esfuerzo.</li>
+        <li data-i18n="tip3">Usa pausas «Normal» o «Marcada» en textos técnicos o densos para asimilar mejor cada frase.</li>
+        <li data-i18n="tip4">Descansa la vista con la regla 20-20-20: cada 20 min mira a 6 metros durante 20 s.</li>
+        <li data-i18n="tip5">Apóyate en la vista de Contexto (tecla V) si quieres repasar un párrafo completo.</li>
+      </ul>
+    </section>
+
+    <section id="settings-panel" class="settings-panel" hidden aria-label="Ajustes">
+      <div class="settings-grid">
+        <label class="field">
+          <span data-i18n="langLabel">Idioma</span>
+          <select id="select-lang">
+            <option value="es">Español</option>
+            <option value="en">English</option>
+          </select>
+        </label>
+        <label class="field">
+          <span data-i18n="themeLabel">Tema</span>
+          <select id="select-theme">
+            <option value="dark" data-i18n="themeDark">Oscuro</option>
+            <option value="light" data-i18n="themeLight">Claro</option>
+            <option value="warm" data-i18n="themeWarm">Cálido</option>
+          </select>
+        </label>
+        <label class="field">
+          <span data-i18n="fontLabel">Fuente</span>
+          <select id="select-font">
+            <option value="mono" data-i18n="fontMono">Monoespaciada</option>
+            <option value="sans" data-i18n="fontSans">Sans-serif</option>
+            <option value="serif" data-i18n="fontSerif">Serif (Georgia)</option>
+            <option value="cambria" data-i18n="fontCambria">Cambria / Lectura</option>
+            <option value="palatino" data-i18n="fontPalatino">Palatino / Libro</option>
+            <option value="verdana" data-i18n="fontVerdana">Verdana / Clara</option>
+          </select>
+        </label>
+        <label class="field">
+          <span class="field-head"><span data-i18n="sizeLabel">Tamaño</span><span id="size-value" class="field-value">40px</span></span>
+          <input type="range" id="range-size" min="24" max="96" step="2" value="40">
+        </label>
+        <label class="field">
+          <span data-i18n="ambientModeLabel">Ambiente</span>
+          <select id="select-ambient-mode">
+            <option value="brown" data-i18n="ambientBrown">Ruido marrón suave</option>
+            <option value="rain" data-i18n="ambientRain">Lluvia sutil</option>
+          </select>
+        </label>
+        <label class="field">
+          <span class="field-head"><span data-i18n="ambientVolLabel">Volumen</span><span id="ambient-vol-value" class="field-value">25%</span></span>
+          <input type="range" id="range-ambient-vol" min="0" max="100" step="5" value="25">
+        </label>
+        <label class="field">
+          <span data-i18n="pauseProfileLabel">Pausas de puntuación</span>
+          <select id="select-pause-profile">
+            <option value="soft" data-i18n="pauseSoft">Suave</option>
+            <option value="normal" data-i18n="pauseNormal">Normal</option>
+            <option value="strong" data-i18n="pauseStrong">Marcada</option>
+            <option value="veryStrong" data-i18n="pauseVeryStrong">Muy marcada</option>
+          </select>
+        </label>
+        <label class="field" id="tts-voice-field" hidden>
+          <span data-i18n="ttsVoiceLabel">Voz (TTS)</span>
+          <select id="select-tts-voice"></select>
+        </label>
+        <div class="field field-action">
+          <span data-i18n="resetAllLabel">Configuración</span>
+          <button type="button" id="btn-reset-all" class="btn btn-small" data-i18n="resetAllBtn">↺ Restablecer todo</button>
+        </div>
+      </div>
+      <p id="tts-status-note" class="tts-note" hidden></p>
+      <div class="shortcuts-hint" aria-label="Atajos de teclado">
+        <span class="shortcut-chip"><kbd>Space</kbd> <span data-i18n="scPlay">Play/Pausa</span></span>
+        <span class="shortcut-chip"><kbd>↑/↓</kbd> WPM</span>
+        <span class="shortcut-chip"><kbd>←/→</kbd> <span data-i18n="scWord">Palabra</span></span>
+        <span class="shortcut-chip"><kbd>Alt+←/→</kbd> <span data-i18n="scPara">Párrafo</span></span>
+        <span class="shortcut-chip"><kbd>V</kbd> <span data-i18n="scContext">Contexto</span></span>
+        <span class="shortcut-chip"><kbd>R</kbd> <span data-i18n="scRestart">Inicio</span></span>
+        <span class="shortcut-chip"><kbd>M</kbd> <span data-i18n="scSound">Audio</span></span>
+        <span class="shortcut-chip"><kbd>F</kbd> <span data-i18n="scFull">Pantalla</span></span>
+      </div>
+    </section>
+
+    <main class="main-area">
+      <div id="status-banner" class="status-banner" role="status" aria-live="polite" hidden></div>
+
+      <section id="loader-panel" class="loader-panel">
+        <p class="loader-lead" data-i18n="loaderLead">Abre un archivo .txt, .md, .epub o .pdf local, o pega texto para empezar.</p>
+        <div class="loader-actions">
+          <label class="btn btn-primary file-btn">
+            <span data-i18n="openFile">Abrir archivo (.txt / .md / .epub / .pdf)</span>
+            <input type="file" id="file-input" accept=".txt,.md,.markdown,.epub,.pdf,text/plain,text/markdown,application/epub+zip,application/pdf" hidden>
+          </label>
+          <button type="button" id="btn-toggle-paste" class="btn" data-i18n="pasteText">Pegar texto</button>
+        </div>
+        <div id="paste-box" class="paste-box" hidden>
+          <textarea id="paste-input" rows="5" data-i18n-placeholder="pastePlaceholder" placeholder="Pega tu texto aquí..."></textarea>
+          <div class="paste-actions">
+            <button type="button" id="btn-load-paste" class="btn btn-primary" data-i18n="startReading">Leer texto</button>
+          </div>
+        </div>
+        <p id="loader-status" class="loader-status" role="status" aria-live="polite" hidden></p>
+        <div id="recent-panel" class="recent-panel" hidden>
+          <h2 class="recent-title" data-i18n="recentTitle">Lecturas recientes</h2>
+          <p class="recent-hint" data-i18n="recentHint">Vuelve a elegir el archivo para continuar justo donde te quedaste.</p>
+          <ul id="recent-list" class="recent-list"></ul>
+        </div>
+      </section>
+
+      <section id="reader-panel" class="reader-panel" hidden>
+        <div class="doc-meta">
+          <span id="doc-name" class="doc-name"></span>
+          <span id="doc-encoding" class="doc-badge" hidden></span>
+          <button type="button" id="btn-toc" class="btn btn-small btn-ghost" aria-expanded="false" aria-controls="toc-panel" data-i18n="tocBtn" hidden>Índice</button>
+          <button type="button" id="btn-restart-doc" class="btn btn-small btn-ghost" data-i18n-title="restartDocTitle" data-i18n="restartDoc" title="Volver al inicio del documento">↺</button>
+          <button type="button" id="btn-change-doc" class="btn btn-small btn-ghost" data-i18n="changeFile">Cambiar</button>
+        </div>
+
+        <section id="toc-panel" class="toc-panel" hidden aria-label="Índice del libro" data-i18n-aria-label="tocAria">
+          <ul id="toc-list" class="toc-list"></ul>
+        </section>
+
+        <div id="rsvp-stage" class="rsvp-stage" tabindex="0" aria-label="Visor RSVP">
+          <div class="reticle reticle-top" aria-hidden="true"></div>
+          <div class="orp-word" id="orp-word">
+            <span id="orp-prefix" class="orp-prefix"></span>
+            <span id="orp-pivot" class="orp-pivot"></span>
+            <span id="orp-suffix" class="orp-suffix"></span>
+          </div>
+          <div class="reticle reticle-bottom" aria-hidden="true"></div>
+        </div>
+
+        <div class="progress-bar-wrap" aria-label="Progreso">
+          <div class="progress-track">
+            <div id="progress-fill" class="progress-fill"></div>
+          </div>
+          <div class="progress-meta">
+            <span id="progress-text">0 / 0</span>
+            <span id="eta-text"></span>
+            <span id="segment-text"></span>
+            <span id="storage-indicator" class="storage-indicator"></span>
+          </div>
+        </div>
+
+        <div class="controls-bar">
+          <button type="button" id="btn-prev-para" class="btn" data-i18n-title="prevPara" title="Párrafo anterior">«</button>
+          <button type="button" id="btn-prev-word" class="btn" data-i18n-title="prevWord" title="Palabra anterior">‹</button>
+          <button type="button" id="btn-play-pause" class="btn btn-primary btn-play" data-i18n="play">Iniciar</button>
+          <button type="button" id="btn-next-word" class="btn" data-i18n-title="nextWord" title="Palabra siguiente">›</button>
+          <button type="button" id="btn-next-para" class="btn" data-i18n-title="nextPara" title="Párrafo siguiente">»</button>
+        </div>
+
+        <div class="wpm-bar">
+          <button type="button" id="btn-wpm-down" class="btn btn-small" aria-label="-25 WPM">−25</button>
+          <label class="wpm-control">
+            <input type="range" id="range-wpm" min="100" max="1000" step="25" value="300">
+            <span id="wpm-display" class="wpm-display">300 WPM</span>
+          </label>
+          <button type="button" id="btn-wpm-up" class="btn btn-small" aria-label="+25 WPM">+25</button>
+          <button type="button" id="btn-wpm-reset" class="btn btn-small btn-ghost" data-i18n-title="resetWpmTitle" title="Restablecer a 300 WPM">↺ 300</button>
+          <button type="button" id="btn-tts" class="btn btn-small" aria-pressed="false" data-i18n="ttsRead" hidden>Leer voz</button>
+          <button type="button" id="btn-toggle-context" class="btn btn-small" aria-expanded="false" aria-controls="context-panel" data-i18n="contextView">Contexto</button>
+        </div>
+
+        <section id="context-panel" class="context-panel" hidden aria-label="Vista de párrafo contextual">
+          <div id="context-words" class="context-words"></div>
+        </section>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <p>
+        <strong>Focus Flow</strong>
+        <span id="app-version-badge" class="app-version-badge"></span>
+        — <span data-i18n="footerCredit">Proyecto abierto hecho por</span>
+        <a href="https://github.com/KennyWaddell/" target="_blank" rel="noopener noreferrer">Kenny Waddell</a>
+      </p>
+    </footer>
+  </div>
+</body>
+</html>

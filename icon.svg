@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" width="128" height="128" role="img" aria-label="Focus Flow">
+  <rect width="128" height="128" rx="24" fill="#121417"/>
+  <g fill="none" stroke-linecap="round" stroke-linejoin="round">
+    <circle cx="38" cy="66" r="22" stroke="#eef1f4" stroke-width="6"/>
+    <circle cx="90" cy="66" r="22" stroke="#eef1f4" stroke-width="6"/>
+    <path d="M60 66c0-5 8-5 8 0" stroke="#e5534b" stroke-width="6"/>
+    <path d="M16 62L10 56" stroke="#eef1f4" stroke-width="5"/>
+    <path d="M112 62l6-6" stroke="#eef1f4" stroke-width="5"/>
+  </g>
+  <circle cx="38" cy="66" r="4.5" fill="#e5534b"/>
+  <circle cx="90" cy="66" r="4.5" fill="#e5534b"/>
+</svg>
