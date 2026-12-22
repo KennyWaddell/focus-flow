@@ -2,6 +2,12 @@
 
 Lector rápido **RSVP / ORP** (Rapid Serial Visual Presentation) 100% offline, ligero y sin dependencias de compilación, pensado para funcionar fluido incluso en equipos con recursos limitados (2 GB de RAM, HDD) y dispositivos móviles.
 
+## Capturas
+
+| Inicio | Lector RSVP y contexto | Ajustes y atajos |
+| :---: | :---: | :---: |
+| ![Pantalla de inicio](assets/screenshots/home.png) | ![Lector RSVP](assets/screenshots/reader.png) | ![Ajustes](assets/screenshots/settings.png) |
+
 ## Características
 
 - **Formatos soportados:** `.txt`, `.md` (con limpieza básica de Markdown), `.epub` (con tabla de contenidos navegable `nav` / `toc.ncx` y detección de DRM) y `.pdf` (lectura página a página con `pdf.js` local y detección de PDFs escaneados o cifrados).
